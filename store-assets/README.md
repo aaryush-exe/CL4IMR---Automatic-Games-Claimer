@@ -1,94 +1,157 @@
-# Store listing images
+<div align="center">
 
-Ready to upload, all 24-bit RGB PNGs with no alpha:
+<img src=".github/assets/logo.png" alt="CL4IMR" width="520">
 
-- `chrome/`: Chrome Web Store. Five 1280×800 screenshots, the 440×280 small promo tile
-  and the 1400×560 marquee.
-- `chrome/<locale>/`: the same screenshots per language (zh_CN, zh_TW, pt_BR, es,
-  es_419, fr, vi), with translated captions and the popup as Chrome shows it in that
-  language. zh_CN, zh_TW and vi have no `3-prime`. See "Localized screenshots" below.
-- `firefox/`: Firefox Add-ons. The same five screenshots with the popup as Firefox
-  renders it (Add-ons has no promo tiles).
+### `> claim_free_games --auto --all-stores`
 
-They show the real popup (captured from the built extension) in a plain browser
-window on a flat background, with one headline and one line each.
+**Set it once. Never miss a free game again.**
 
-## Rebuilding them
+[![Version](https://img.shields.io/badge/version-0.1.0-8b7cff?style=for-the-badge&labelColor=0b0c12)](../../releases)
+[![License](https://img.shields.io/badge/license-GPL--3.0-4cc9f0?style=for-the-badge&labelColor=0b0c12)](LICENSE)
+[![Firefox](https://img.shields.io/badge/Firefox-140%2B-ff7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white&labelColor=0b0c12)](#-firefox)
+[![React](https://img.shields.io/badge/React-19-61dafb?style=for-the-badge&logo=react&logoColor=white&labelColor=0b0c12)](https://react.dev)
+[![Made by](https://img.shields.io/badge/made%20by-%40aaryush--exe-8b7cff?style=for-the-badge&logo=github&logoColor=white&labelColor=0b0c12)](https://github.com/aaryush-exe)
 
-Run everything from `wxt-dev-wxt/` (Playwright comes from its `node_modules`):
+[**Features**](#-features) · [**Stores**](#-supported-stores) · [**Install**](#-install) · [**How it works**](#-how-it-works) · [**Build**](#-build-from-source) · [**Support**](#-support)
 
-```bash
-npm run build && npm run build:firefox                       # the popup the images show
-node ../store-assets/tools/capture.mjs                       # Chrome captures -> raw-ui/chrome/
-MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1 python3 ../store-assets/tools/capture_firefox.py   # -> raw-ui/firefox/
-node ../store-assets/tools/render.mjs                        # -> store-assets/chrome/ and firefox/
+</div>
+
+---
+
+## ⚡ What is CL4IMR?
+
+CL4IMR is a browser extension that quietly **claims free games for you** on Epic Games, Steam, GOG, IndieGala and Prime Gaming. Stay signed in to your stores, and it checks on a schedule, grabs whatever is free, and keeps a running count of everything you've claimed.
+
+No accounts to create. No passwords stored. Nothing leaves your browser.
+
+## ✨ Features
+
+| | |
+|---|---|
+| 🤖 **Auto-claim** | Runs on browser start, hourly, every 6 h, every 12 h, or once a day at the hour you pick |
+| 🖱️ **Claim now** | One click to run a full check instantly |
+| 🎛️ **Per-store control** | Switch each store on or off on its own |
+| 🎁 **Extra Epic freebies** | Publisher 100%-off sales, plus Epic's free mobile games (Android, and iOS in the EU) |
+| 🗂️ **Free games list** | Everything that is free right now, plus a "Coming next" preview |
+| 📊 **Live counter** | Tracks how many games you've claimed |
+| 🩺 **Health checks** | Tells you when a store changed, needs a captcha or needs you to sign in |
+| 🔒 **Private by design** | Declares **zero data collection**. Your sessions stay in your browser |
+
+## 🎮 Supported stores
+
+| Store | Claims | Notes |
+|---|:---:|---|
+| **Epic Games** | ✅ | Weekly free games, 100%-off sales, free mobile games |
+| **Steam** | ✅ | Free-to-keep promotions, with an optional minimum review score |
+| **GOG** | ✅ | Current giveaway |
+| **IndieGala** | ✅ | Freebies and the daily wheel |
+| **Prime Gaming** | ✅ | Checked in the background; codes redeemed on GOG, Microsoft and Legacy Games |
+
+## 🚀 Install
+
+Grab the latest build from the [**Releases**](../../releases) page, or [build it yourself](#-build-from-source).
+
+### 🧭 Chrome & Chromium browsers (manual install)
+
+Works the same on **Chrome, Brave, Opera, Vivaldi and Arc**. Use the `CL4IMR-0.1.0-chrome.zip` build.
+
+<table>
+<tr><td width="56" align="center"><h3>1</h3></td><td><b>Unzip the build</b><br>Extract <code>CL4IMR-0.1.0-chrome.zip</code> into a folder you'll keep, such as <code>Documents/CL4IMR</code>. <i>Don't delete it later: the browser loads the extension from there.</i></td></tr>
+<tr><td align="center"><h3>2</h3></td><td><b>Open the extensions page</b><br>Go to <code>chrome://extensions</code> in the address bar (use <code>brave://extensions</code>, <code>opera://extensions</code> or <code>vivaldi://extensions</code> in those browsers).</td></tr>
+<tr><td align="center"><h3>3</h3></td><td><b>Turn on Developer mode</b><br>Flip the <b>Developer mode</b> switch in the top-right corner.</td></tr>
+<tr><td align="center"><h3>4</h3></td><td><b>Load the extension</b><br>Click <b>Load unpacked</b> and pick the folder you extracted in step 1, the one that contains <code>manifest.json</code>.</td></tr>
+<tr><td align="center"><h3>5</h3></td><td><b>Pin it</b><br>Click the puzzle-piece icon in the toolbar and pin <b>CL4IMR</b>. Open it, switch on your stores, and you're done.</td></tr>
+</table>
+
+> [!TIP]
+> **Updating:** unzip the new build over the same folder, then press the ↻ reload button on the CL4IMR card in `chrome://extensions`. Your settings and claimed count are kept.
+
+> [!NOTE]
+> Chrome may show a "Disable developer mode extensions" prompt on startup. Dismiss it; it appears for every extension loaded this way.
+
+### 🦊 Firefox
+
+Use the `CL4IMR-0.1.0-firefox.zip` build (Firefox 140 or newer).
+
+1. Open `about:debugging#/runtime/this-firefox`
+2. Click **Load Temporary Add-on…**
+3. Select the downloaded `CL4IMR-0.1.0-firefox.zip` (or the `manifest.json` inside the unzipped folder)
+
+Temporary add-ons are removed when Firefox closes, so load it again after a restart, or install a signed build once one is published.
+
+## 🧠 How it works
+
+```mermaid
+flowchart LR
+    A([⏰ Schedule or Claim now]) --> B[Fetch free games<br/>from each store]
+    B --> C{Already<br/>owned?}
+    C -- yes --> D[Skip]
+    C -- no --> E[Open claim tab<br/>in your signed-in session]
+    E --> F[Click through checkout]
+    F --> G([✅ Added to library<br/>+1 on the counter])
 ```
 
-`capture_firefox.py` needs `pip install selenium pillow` (Selenium Manager fetches
-geckodriver) and Firefox in /Applications.
+CL4IMR never sees your password. It works inside the sessions you are already signed in to, the same way you would click "Get" yourself.
 
-- `tools/showcaseGames.mjs` is the games the popup shows: well-known titles that really
-  were given away through the store each card names (GTA V, Death Stranding and
-  Civilization VI on Epic; Fallout 3, Fallout: New Vegas and XCOM 2 as Prime Gaming GOG
-  codes; Total War: SHOGUN 2 on Steam), with when, in comments. Their dates are
-  illustrative. Keep it to games that were really free there.
-- `tools/views.mjs` is the popup states the images show (storage for each, and the
-  elements the callouts point at), shared by both captures.
-- `tools/capture.mjs` (Chrome) and `tools/capture_firefox.py` (Firefox) load a copy of
-  the build with no background (nothing is checked or claimed) and the optional hosts
-  granted, seed storage for each view, and save the popup at 2x plus the positions the
-  callouts point at (`raw-ui/<browser>/rects.js`).
-- `tools/render.mjs` renders each `source/*.html` at its exact size, with Chrome's
-  captures and then Firefox's (`?browser=firefox`), and saves it through
-  `tools/finalize.py` (Pillow), which drops the alpha channel.
+## 🕹️ Usage
 
-Captions and callouts are in `source/*.html`; the look is in `source/store.css` and the
-browser window, popup placement and callout lines in `source/layout.js`. Captions use
-Mona Sans (SIL Open Font License, `source/fonts/OFL.txt`), in `source/fonts/`.
+1. Open the CL4IMR popup.
+2. Switch the stores you want on, and **sign in** to them in your browser.
+3. Pick how often to check:
 
-## Localized screenshots
+   | Option | Checks |
+   |---|---|
+   | On browser start | Only when the browser restarts |
+   | Every hour | Hourly |
+   | Every 6 / 12 hours | Twice or four times a day |
+   | Once a day | At the hour you pick, or any time (default) |
 
-In the Chrome Web Store dashboard each language of the listing can have its own
-screenshots. A user browsing in that language sees those first, then the global
-(English) ones.
+4. Press **Claim now** for an instant run, or leave **Auto-claim** on and forget about it.
+5. Open the **Free Games** tab to see what's free now and what's coming next.
 
-- `source/i18n/locales.json` lists the locales: the Chrome language each is captured
-  in (`tag`), the screenshots it skips (`skip`: `screenshot-3-prime` for zh_CN, zh_TW
-  and vi, where Prime Gaming isn't offered) and the locales copied from another one
-  (`copies`: es_419 from es).
-- `source/i18n/<locale>.json` holds the captions, keyed by page: `h` headline,
-  `s` subline, `c` the callouts in the page's order. English stays in the HTML.
-- The popup is captured with Chrome itself running in that language, so it shows the
-  translated catalogue and local date and hour formats (zh_TW's hour reads 下午6:00),
-  not English text with a swapped catalogue. On macOS Chrome ignores `--lang`, so
-  `tools/chrome-applelanguages.sh` starts it with `-AppleLanguages "(<tag>)"`; on Linux
-  and Windows `capture.mjs` passes `--lang=<tag>` (and `LANGUAGE` on Linux). The
-  capture stops if `chrome.i18n.getUILanguage()` reports another language. Only the
-  macOS route has been run so far.
-- Headlines and sublines stay on one line: one that would wrap shrinks in 0.5 px steps
-  (not below 36 px and 17 px; the render fails past that, so shorten the text). A
-  render also fails if a callout label leaves the image or overlaps the popup or
-  another label.
-- Chinese captions use PingFang SC/TC (Noto Sans SC/TC or Microsoft YaHei/JhengHei
-  elsewhere) for the characters Mona Sans doesn't have; Vietnamese uses Mona Sans'
-  vietnamese subset.
+> [!IMPORTANT]
+> A fresh install waits **30 minutes** before its first automatic claim, so you have time to sign in to your stores first.
 
-Regenerate one locale, from `wxt-dev-wxt/` after `npm run build`:
+## 🛠️ Build from source
+
+Requires **Node.js 18+** and npm.
 
 ```bash
-node ../store-assets/tools/capture.mjs --locale pt_BR   # -> raw-ui/chrome/pt_BR/
-node ../store-assets/tools/render.mjs --locale pt_BR    # -> store-assets/chrome/pt_BR/
+git clone https://github.com/aaryush-exe/Game-Claimer.git
+cd Game-Claimer/wxt-dev-wxt
+npm install
+
+npm run build:firefox   # dist/firefox-mv2
+npm run zip:firefox     # dist/*-firefox.zip
+npm run build           # Chromium build in dist/chrome-mv3 (for manual install above)
+npm run zip             # dist/*-chrome.zip
 ```
 
-All of them (`--locale es` also refreshes `chrome/es_419/`):
+For development with live reload: `npm run dev` (Chromium) or `npm run dev:firefox`.
 
-```bash
-for l in zh_CN zh_TW pt_BR es fr vi; do node ../store-assets/tools/capture.mjs --locale $l; done
-node ../store-assets/tools/render.mjs --locale all
-```
+**Checks:** `npm run compile` (types) · `npm test` (1152 tests)
 
-`STORE_LOCALE=pt_BR` works in place of `--locale pt_BR`. Both scripts use Playwright's
-bundled Chromium (`npx playwright install chromium` once) and `render.mjs` needs Pillow
-(`pip install pillow`). The committed images were made with Chrome for Testing 157; a
-newer or older Chromium can shift anti-aliasing slightly. To add a language, add it to
-`locales.json` with its Chrome tag, write `<locale>.json`, capture and render it.
+### Tech stack
+
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232a?style=flat-square&logo=react&logoColor=61dafb)
+![WXT](https://img.shields.io/badge/WXT-67d55e?style=flat-square&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-6e9f18?style=flat-square&logo=vitest&logoColor=white)
+
+## 🐛 Found a problem?
+
+A store changes its page now and then. Use **Report a problem** inside the popup, or [open an issue](https://github.com/aaryush-exe/Game-Claimer/issues/new). The report fills in the diagnostics for you and never includes account names or codes.
+
+## 💜 Support
+
+If CL4IMR saves you some free games, a star ⭐ on the repo or [a sponsorship](https://github.com/sponsors/aaryush-exe) helps keep it working when stores change.
+
+## 📜 License
+
+Released under the [GNU GPL v3.0](LICENSE).
+
+<div align="center">
+
+<sub>Built by <a href="https://github.com/aaryush-exe"><b>@aaryush-exe</b></a></sub>
+
+</div>
