@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src=".github/assets/logo.png" alt="CL4IMR" width="520">
+<img src=".github/assets/CL4IMR_logo.png" alt="CL4IMR" width="520">
 
 ### `> claim_free_games --auto --all-stores`
 
