@@ -6,7 +6,7 @@ import {
 } from "@/entrypoints/utils/reviewPrompt.ts";
 import {t, tPlural} from "@/entrypoints/utils/i18n.ts";
 
-const ISSUES_URL = "https://github.com/aaryush-exe/Game-Claimer/issues/new";
+const ISSUES_URL = "https://github.com/aaryush-exe/CL4IMR---Automatic-Games-Claimer/issues/new";
 
 interface Props {
     claimedCount: number;

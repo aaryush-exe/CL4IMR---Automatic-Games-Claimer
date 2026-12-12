@@ -117,7 +117,7 @@ CL4IMR never sees your password. It works inside the sessions you are already si
 Requires **Node.js 18+** and npm.
 
 ```bash
-git clone https://github.com/aaryush-exe/Game-Claimer.git
+git clone https://github.com/aaryush-exe/CL4IMR---Automatic-Games-Claimer.git
 cd Game-Claimer/wxt-dev-wxt
 npm install
 
@@ -140,7 +140,7 @@ For development with live reload: `npm run dev` (Chromium) or `npm run dev:firef
 
 ## 🐛 Found a problem?
 
-A store changes its page now and then. Use **Report a problem** inside the popup, or [open an issue](https://github.com/aaryush-exe/Game-Claimer/issues/new). The report fills in the diagnostics for you and never includes account names or codes.
+A store changes its page now and then. Use **Report a problem** inside the popup, or [open an issue](https://github.com/aaryush-exe/CL4IMR---Automatic-Games-Claimer/issues/new). The report fills in the diagnostics for you and never includes account names or codes.
 
 ## 💜 Support
 

@@ -7,7 +7,7 @@ export const REVIEW_PROMPT_ANSWERED_AT_KEY = 'reviewPromptAnsweredAt';
 export const REVIEW_PROMPT_MIN_CLAIMED = 3;
 
 const CHROME_STORE_ID = 'mndghaafpgiinfecbbbcppppiblmjepk';
-const FIREFOX_REVIEW_URL = 'https://github.com/aaryush-exe/Game-Claimer/stargazers';
+const FIREFOX_REVIEW_URL = 'https://github.com/aaryush-exe/CL4IMR---Automatic-Games-Claimer/stargazers';
 const CHROME_REVIEW_URL = `https://chromewebstore.google.com/detail/free-game-claimer-for-ste/${CHROME_STORE_ID}/reviews`;
 
 export interface ReviewEnv {

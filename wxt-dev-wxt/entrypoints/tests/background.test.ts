@@ -95,7 +95,7 @@ describe('handleInstall', () => {
     await runner.handleInstall({ reason: 'install' });
 
     expect(create).toHaveBeenCalledTimes(1);
-    expect(create).toHaveBeenCalledWith({ url: 'https://github.com/aaryush-exe/Game-Claimer?welcome=1#readme', active: true });
+    expect(create).toHaveBeenCalledWith({ url: 'https://github.com/aaryush-exe/CL4IMR---Automatic-Games-Claimer?welcome=1#readme', active: true });
   });
 
   it('still lists and schedules when the tab cannot open', async () => {
@@ -112,7 +112,7 @@ describe('handleInstall', () => {
 
   describe('uninstall address', () => {
     const uninstallUrl = (installed?: string) =>
-      'https://github.com/aaryush-exe/Game-Claimer?extension=CL4IMR&v=4.1.0&browser=chrome&lang=en-US' +
+      'https://github.com/aaryush-exe/CL4IMR---Automatic-Games-Claimer?extension=CL4IMR&v=4.1.0&browser=chrome&lang=en-US' +
       (installed ? `&installed=${installed}` : '');
 
     beforeEach(() => {

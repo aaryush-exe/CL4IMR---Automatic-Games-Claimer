@@ -12,7 +12,7 @@ describe('buildUninstallUrl', () => {
         installed: '2026-12-04',
       })
     ).toBe(
-      'https://github.com/aaryush-exe/Game-Claimer?extension=CL4IMR&v=4.1.0&browser=chrome&lang=zh-CN&installed=2026-12-04'
+      'https://github.com/aaryush-exe/CL4IMR---Automatic-Games-Claimer?extension=CL4IMR&v=4.1.0&browser=chrome&lang=zh-CN&installed=2026-12-04'
     );
   });
 
@@ -31,7 +31,7 @@ describe('buildUninstallUrl', () => {
         lang: 'zh-CN',
         installed: '2026-12-04',
       })
-    ).toBe('https://github.com/aaryush-exe/Game-Claimer?extension=CL4IMR&v=4.1.0&browser=firefox');
+    ).toBe('https://github.com/aaryush-exe/CL4IMR---Automatic-Games-Claimer?extension=CL4IMR&v=4.1.0&browser=firefox');
   });
 });
 

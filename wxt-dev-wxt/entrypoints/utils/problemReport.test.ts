@@ -70,7 +70,7 @@ describe('buildReportUrl', () => {
   it('opens the problem-report form with the diagnostics filled in', () => {
     const url = new URL(buildReportUrl('Extension: 3.7.0'));
 
-    expect(`${url.origin}${url.pathname}`).toBe('https://github.com/aaryush-exe/Game-Claimer/issues/new');
+    expect(`${url.origin}${url.pathname}`).toBe('https://github.com/aaryush-exe/CL4IMR---Automatic-Games-Claimer/issues/new');
     expect(url.searchParams.get('template')).toBe(REPORT_TEMPLATE);
     expect(url.searchParams.get('diagnostics')).toBe('Extension: 3.7.0');
     expect(url.searchParams.has('title')).toBe(false);

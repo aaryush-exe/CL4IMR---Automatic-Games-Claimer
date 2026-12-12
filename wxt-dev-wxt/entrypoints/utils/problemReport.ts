@@ -20,7 +20,7 @@ import {
 // nothing leaves the browser until they do. The form
 // (.github/ISSUE_TEMPLATE/problem-report.yml) takes the diagnostics below in
 // its "diagnostics" field and the store in its "store" field.
-const NEW_ISSUE_URL = "https://github.com/aaryush-exe/Game-Claimer/issues/new";
+const NEW_ISSUE_URL = "https://github.com/aaryush-exe/CL4IMR---Automatic-Games-Claimer/issues/new";
 export const REPORT_TEMPLATE = "problem-report.yml";
 
 // English on purpose: these titles are for the maintainer to search and sort.

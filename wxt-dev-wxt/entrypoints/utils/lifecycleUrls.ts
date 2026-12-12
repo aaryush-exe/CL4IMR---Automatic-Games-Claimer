@@ -1,6 +1,6 @@
 export type BrowserName = 'chrome' | 'firefox' | 'edge';
 
-const UNINSTALL_URL = 'https://github.com/aaryush-exe/Game-Claimer';
+const UNINSTALL_URL = 'https://github.com/aaryush-exe/CL4IMR---Automatic-Games-Claimer';
 
 export function detectBrowser(userAgent: string, isFirefoxBuild: boolean): BrowserName {
     if (isFirefoxBuild) return 'firefox';

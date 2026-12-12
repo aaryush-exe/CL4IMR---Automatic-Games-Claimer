@@ -17,7 +17,7 @@ const unpacked = { isFirefox: false, extensionId: 'abcdefghijklmnopabcdefghijklm
 
 describe('getReviewUrl', () => {
   it('returns the AMO reviews page on Firefox', () => {
-    expect(getReviewUrl(firefox)).toBe('https://github.com/aaryush-exe/Game-Claimer/stargazers');
+    expect(getReviewUrl(firefox)).toBe('https://github.com/aaryush-exe/CL4IMR---Automatic-Games-Claimer/stargazers');
   });
 
   it('returns the Chrome Web Store reviews page for the store id', () => {
